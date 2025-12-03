@@ -1,0 +1,33 @@
+BEGIN
+
+  // Counters
+  length := 0
+  words := 1     // Start at 1 because the first word begins immediately 
+  vowels := 0
+
+  READ ch        // Read first character
+
+  WHILE ch := '.'
+        length := length + 1
+
+        // Count vowels
+        IF ch in ['a','e','i','o','u','A','E','I','O','U'] THEN
+            vowels := vowels + 1
+        ENDIF
+
+        // Count spaces (each space marks end of a word)
+        IF ch = ' ' THEN
+            words := words + 1
+        ENDIF
+
+        READ ch
+  ENDWHILE
+
+  // Include the period in length
+  length := length + 1
+
+  OUTPUT "Length: ", length
+  OUTPUT "Words: ", words
+  OUTPUT "Vowels: ", vowels
+
+END
